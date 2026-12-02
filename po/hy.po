@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: io.elementary.sideload\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-22 01:15+0000\n"
-"PO-Revision-Date: 2026-11-07 21:04+0000\n"
+"PO-Revision-Date: 2026-12-03 20:04+0000\n"
 "Last-Translator: Davit Yedigaryan <davit.yedigaryan.1993@gmail.com>\n"
 "Language-Team: Armenian <https://l10n.elementaryos.org/projects/desktop/"
 "sideload/hy/>\n"
@@ -67,11 +67,11 @@ msgstr "Տեղի է ունեցել անհայտ սխալ։"
 #: src/Views/MainView.vala:23
 #, c-format
 msgid "Trust and install “%s”?"
-msgstr "Վստահել և տեղադրե՞լ «%s»-ը"
+msgstr "Վստահել և տեղադրե՞լ «%s»-ը?"
 
 #: src/Views/MainView.vala:38
 msgid "Trust and install this app?"
-msgstr "Վստահել և տեղադրե՞լ այս հավելվածը"
+msgstr "Վստահել և տեղադրե՞լ այս հավելվածը?"
 
 #: src/Views/MainView.vala:40
 msgid ""
