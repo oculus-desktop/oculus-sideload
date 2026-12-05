@@ -26,7 +26,7 @@ public class Sideload.Application : Gtk.Application {
         GLib.Intl.textdomain (GETTEXT_PACKAGE);
 
         Object (
-            application_id: "io.elementary.sideload",
+            application_id: "com.oculusdesktop.sideload",
             flags: ApplicationFlags.HANDLES_OPEN
         );
     }

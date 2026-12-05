@@ -2,8 +2,8 @@
 Name=Sideload
 Comment=Install apps downloaded from the Internet
 GenericName=Flatpak Installer
-Exec=io.elementary.sideload %u
-Icon=io.elementary.sideload
+Exec=com.oculusdesktop.sideload %u
+Icon=com.oculusdesktop.sideload
 Keywords=flatpak;
 Terminal=false
 Type=Application

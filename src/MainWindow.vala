@@ -44,7 +44,7 @@ public class Sideload.MainWindow : Gtk.ApplicationWindow {
     public MainWindow (Gtk.Application application, File file) {
         Object (
             application: application,
-            icon_name: "io.elementary.sideload",
+            icon_name: "com.oculusdesktop.sideload",
             resizable: false,
             title: _("Install Untrusted App"),
             file: file
@@ -52,7 +52,7 @@ public class Sideload.MainWindow : Gtk.ApplicationWindow {
     }
 
     construct {
-        var image = new Gtk.Image.from_icon_name ("io.elementary.sideload") {
+        var image = new Gtk.Image.from_icon_name ("com.oculusdesktop.sideload") {
             pixel_size = 48,
             valign = Gtk.Align.START
         };

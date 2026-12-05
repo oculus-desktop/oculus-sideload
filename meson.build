@@ -1,7 +1,7 @@
 project(
-    'io.elementary.sideload', 
+    'com.oculusdesktop.sideload', 
     'vala', 'c',
-    version: '6.3.1',
+    version: '27.0',
     meson_version: '>= 0.59'
 )
 

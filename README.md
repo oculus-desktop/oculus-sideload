@@ -21,7 +21,7 @@ Run `meson build` to configure the build environment. Change to the build direct
     cd build
     ninja
 
-To install, use `ninja install`, then execute with `io.elementary.sideload`
+To install, use `ninja install`, then execute with `com.oculusdesktop.sideload`
 
     ninja install
-    io.elementary.sideload
+    com.oculusdesktop.sideload
