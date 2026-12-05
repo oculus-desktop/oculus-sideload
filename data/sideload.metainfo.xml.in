@@ -9,18 +9,19 @@
   <name>Sideload</name>
   <summary>Install apps downloaded from the Internet</summary>
   <description>
-    <p>Sideload Flatpak apps per user and automatically add their remotes to AppCenter. Sideload shows important information about apps before you install like their download size.</p>
+    <p>Sideload Flatpak apps per user and automatically add their remotes to Software. Sideload shows important information about apps before you install like their download size.</p>
+    <p>Based on upstream work by elementary, Inc.</p>
   </description>
 
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/elementary/sideload/6.2.2/data/screenshot.png</image>
+      <image>https://raw.githubusercontent.com/oculus-desktop/oculus-sideload/HEAD/data/screenshot.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/elementary/sideload/6.2.2/data/screenshot-progress.png</image>
+      <image>https://raw.githubusercontent.com/oculus-desktop/oculus-sideload/HEAD/data/screenshot-progress.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/elementary/sideload/6.2.2/data/screenshot-success.png</image>
+      <image>https://raw.githubusercontent.com/oculus-desktop/oculus-sideload/HEAD/data/screenshot-success.png</image>
     </screenshot>
   </screenshots>
 
@@ -43,17 +44,14 @@
     <control>touch</control>
   </supports>
 
-  <url type="homepage">https://elementary.io/</url>
-  <url type="bugtracker">https://github.com/elementary/sideload/issues</url>
-  <url type="donation">https://elementary.io/get-involved#funding</url>
-  <url type="help">https://github.com/elementary/sideload/discussions</url>
-  <url type="translate">https://l10n.elementary.io/engage/desktop/</url>
+  <url type="homepage">https://oculusdesktop.com/</url>
+  <url type="bugtracker">https://github.com/oculus-desktop/os-image/issues</url>
+  <url type="help">https://oculusdesktop.com/help</url>
 
-  <developer id="org.elementaryos">
-    <name>elementary, Inc.</name>
+  <developer id="com.oculusdesktop">
+    <name>Oculus Desktop Project</name>
   </developer>
-  <project_group>elementary</project_group>
-  <update_contact>contact_at_elementary.io</update_contact>
+  <project_group>Oculus Desktop</project_group>
 
   <releases>
     <release version="6.3.1" date="2025-11-17" urgency="medium">
@@ -71,7 +69,7 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/sideload/issues/169">Handle flatpak+https scheme</issue>
+        <issue>Handle flatpak+https scheme</issue>
       </issues>
     </release>
 
@@ -90,8 +88,8 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/sideload/issues/49">"Open" button doesn't grab focus</issue>
-        <issue url="https://github.com/elementary/sideload/issues/152">Small visual glitch at the beginning of the installation process</issue>
+        <issue>"Open" button doesn't grab focus</issue>
+        <issue>Small visual glitch at the beginning of the installation process</issue>
       </issues>
     </release>
 
@@ -103,8 +101,8 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/sideload/issues/80">Mention elementary when talking about reviewing for security</issue>
-        <issue url="https://github.com/elementary/sideload/issues/150">Title label should ask for trust, not assume mistrust</issue>
+        <issue>Mention elementary when talking about reviewing for security</issue>
+        <issue>Title label should ask for trust, not assume mistrust</issue>
       </issues>
     </release>
 
@@ -117,7 +115,7 @@
         </ul>
       </description>
       <issues>
-        <issue url="https://github.com/elementary/sideload/issues/136">Crash with invalid checksum</issue>
+        <issue>Crash with invalid checksum</issue>
       </issues>
     </release>
 

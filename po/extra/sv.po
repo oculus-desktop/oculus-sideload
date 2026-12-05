@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-22 01:15+0000\n"
+"POT-Creation-Date: 2026-12-05 20:53+0000\n"
 "PO-Revision-Date: 2025-10-30 18:55+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <https://l10n.elementaryos.org/projects/desktop/"
@@ -28,39 +28,44 @@ msgid "Install apps downloaded from the Internet"
 msgstr "Installera appar som hämtats ner från Internet"
 
 #: data/sideload.metainfo.xml.in:12
+#, fuzzy
 msgid ""
 "Sideload Flatpak apps per user and automatically add their remotes to "
-"AppCenter. Sideload shows important information about apps before you "
-"install like their download size."
+"Software. Sideload shows important information about apps before you install "
+"like their download size."
 msgstr ""
 "Sidoladda Flatpak-appar per användare och lägg automatiskt till deras "
 "fjärrservrar i AppCenter. Sidoladdning visar viktig information om appar "
 "innan du installerar dem, t.ex. nedladdningsstorleken."
 
-#: data/sideload.metainfo.xml.in:53
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
+#: data/sideload.metainfo.xml.in:13
+msgid "Based on upstream work by elementary, Inc."
+msgstr ""
 
-#: data/sideload.metainfo.xml.in:62 data/sideload.metainfo.xml.in:70
-#: data/sideload.metainfo.xml.in:81 data/sideload.metainfo.xml.in:89
-#: data/sideload.metainfo.xml.in:102 data/sideload.metainfo.xml.in:116
-#: data/sideload.metainfo.xml.in:128
+#: data/sideload.metainfo.xml.in:52
+msgid "Oculus Desktop Project"
+msgstr ""
+
+#: data/sideload.metainfo.xml.in:60 data/sideload.metainfo.xml.in:68
+#: data/sideload.metainfo.xml.in:79 data/sideload.metainfo.xml.in:87
+#: data/sideload.metainfo.xml.in:100 data/sideload.metainfo.xml.in:114
+#: data/sideload.metainfo.xml.in:126
 msgid "Updated translations"
 msgstr "Uppdaterade översättningar"
 
-#: data/sideload.metainfo.xml.in:101
+#: data/sideload.metainfo.xml.in:99
 msgid "Show whether or not apps ask for advanced system permissions"
 msgstr "Visa om appar ber om avancerade systembehörigheter eller inte"
 
-#: data/sideload.metainfo.xml.in:114
+#: data/sideload.metainfo.xml.in:112
 msgid "Use updated Flatpak branding"
 msgstr "Använd uppdaterat Flatpak-varumärke"
 
-#: data/sideload.metainfo.xml.in:115
+#: data/sideload.metainfo.xml.in:113
 msgid "Badge notifications with the sideloaded app's icon"
 msgstr "Märk meddelanden med den sidoladdade appens ikon"
 
-#: data/sideload.metainfo.xml.in:127
+#: data/sideload.metainfo.xml.in:125
 msgid "Fix blurry app icon in multitasking view"
 msgstr "Fixa oskarp appikon i multitaskingvyn"
 
@@ -71,3 +76,6 @@ msgstr "Flatpak-installerare"
 #: data/sideload.desktop.in:7
 msgid "flatpak;"
 msgstr "flatpak;"
+
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."

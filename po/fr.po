@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.elementary.sideload\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-22 01:15+0000\n"
+"POT-Creation-Date: 2026-12-05 20:53+0000\n"
 "PO-Revision-Date: 2024-08-27 08:16+0000\n"
 "Last-Translator: Nathan <bonnemainsnathan@gmail.com>\n"
 "Language-Team: French <https://l10n.elementary.io/projects/desktop/sideload/"
@@ -76,9 +76,10 @@ msgid "Trust and install this app?"
 msgstr "Faire confiance et installer cette application ?"
 
 #: src/Views/MainView.vala:40
+#, fuzzy
 msgid ""
 "This app is provided solely by its developer and has not been reviewed by "
-"elementary for security, privacy, or system integration."
+"Oculus Desktop for security, privacy, or system integration."
 msgstr ""
 "Cette application est fournie uniquement par son développeur et n'a pas été "
 "évaluée par elementary pour sa sécurité, son respect de la vie privée ou son "
@@ -93,7 +94,8 @@ msgid "I understand"
 msgstr "Je comprends"
 
 #: src/Views/MainView.vala:72
-msgid "Updates to this app will not be reviewed by elementary"
+#, fuzzy
+msgid "Updates to this app will not be reviewed by Oculus Desktop"
 msgstr ""
 "Les mises à jour de cette application ne seront pas vérifiées par elementary"
 

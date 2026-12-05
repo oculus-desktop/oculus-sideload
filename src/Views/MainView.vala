@@ -37,7 +37,7 @@ public class Sideload.MainView : AbstractView {
     construct {
         primary_label.label = _("Trust and install this app?");
 
-        secondary_label.label = _("This app is provided solely by its developer and has not been reviewed by elementary for security, privacy, or system integration.");
+        secondary_label.label = _("This app is provided solely by its developer and has not been reviewed by Oculus Desktop for security, privacy, or system integration.");
 
         var loading_spinner = new Gtk.Spinner ();
         loading_spinner.start ();
@@ -69,7 +69,7 @@ public class Sideload.MainView : AbstractView {
         updates_icon.add_css_class (Granite.STYLE_CLASS_ACCENT);
         updates_icon.add_css_class ("orange");
 
-        updates_label = new Gtk.Label (_("Updates to this app will not be reviewed by elementary"));
+        updates_label = new Gtk.Label (_("Updates to this app will not be reviewed by Oculus Desktop"));
         updates_label.selectable = true;
         updates_label.max_width_chars = 50;
         updates_label.wrap = true;

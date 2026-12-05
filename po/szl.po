@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.elementary.sideload\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-22 01:15+0000\n"
+"POT-Creation-Date: 2026-12-05 20:53+0000\n"
 "PO-Revision-Date: 2020-02-25 23:08+0000\n"
 "Last-Translator: gkkulik <g.kulik@o2.pl>\n"
 "Language-Team: Silesian <https://l10n.elementary.io/projects/desktop/"
@@ -62,13 +62,11 @@ msgstr "Program, strzodowisko sztartowe abo miano zdalne niy je prawidłowe."
 
 #: src/Views/ErrorView.vala:89
 #, fuzzy
-#| msgid "An unknown error occured."
 msgid "An unknown error occurred."
 msgstr "Trefiōł sie niyznōmy feler."
 
 #: src/Views/MainView.vala:23
 #, fuzzy, c-format
-#| msgid "Installing “%s”"
 msgid "Trust and install “%s”?"
 msgstr "Instalowanie „%s”"
 
@@ -78,12 +76,9 @@ msgstr ""
 
 #: src/Views/MainView.vala:40
 #, fuzzy
-#| msgid ""
-#| "This app is provided solely by its developer and has not been reviewed "
-#| "for security, privacy, or system integration."
 msgid ""
 "This app is provided solely by its developer and has not been reviewed by "
-"elementary for security, privacy, or system integration."
+"Oculus Desktop for security, privacy, or system integration."
 msgstr ""
 "Tyn program wychodzi prosto ôd dewelopera i niy bōł sprawdzōny ôd strōny "
 "bezpieczyństwa, prywatności ani integracyje ze systymym."
@@ -98,8 +93,7 @@ msgstr "Rozumia"
 
 #: src/Views/MainView.vala:72
 #, fuzzy
-#| msgid "Updates to this app will not be reviewed"
-msgid "Updates to this app will not be reviewed by elementary"
+msgid "Updates to this app will not be reviewed by Oculus Desktop"
 msgstr "Aktualizacyje tego programu niy bydōm nadzorowane"
 
 #: src/Views/MainView.vala:86
@@ -117,7 +111,6 @@ msgstr "Zainstaluj i tak"
 
 #: src/Views/MainView.vala:138
 #, fuzzy, c-format
-#| msgid "Download size may be up to %s"
 msgid "Install size may be up to %s"
 msgstr "Srogość ściōnganio może mieć nawet %s"
 
@@ -157,13 +150,11 @@ msgstr "Rychtowanie…"
 
 #: src/Views/SuccessView.vala:44
 #, fuzzy, c-format
-#| msgid "“%s” is already installed"
 msgid "“%s” has been installed"
 msgstr "„%s” już je zainstalowany"
 
 #: src/Views/SuccessView.vala:46
 #, fuzzy
-#| msgid "The app was installed successfully"
 msgid "The app has been installed"
 msgstr "Program bōł sprownie zainstalowany"
 
@@ -250,13 +241,11 @@ msgstr "Aplikacyjo zainstalowano"
 
 #: src/MainWindow.vala:271
 #, fuzzy, c-format
-#| msgid "Installing “%s”"
 msgid "Installed “%s”"
 msgstr "Instalowanie „%s”"
 
 #: src/MainWindow.vala:273
 #, fuzzy
-#| msgid "The app was installed successfully"
 msgid "The app was installed"
 msgstr "Program bōł sprownie zainstalowany"
 
