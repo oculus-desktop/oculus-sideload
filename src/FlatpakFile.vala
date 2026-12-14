@@ -59,9 +59,23 @@ public abstract class Sideload.FlatpakFile : Object {
 
     static construct {
         try {
-            installation = new Flatpak.Installation.user ();
+            // A supervised account may not install into its own folder: the system-wide install asks for
+            // permission, which a parent can give
+            installation = supervised () ? new Flatpak.Installation.system () : new Flatpak.Installation.user ();
         } catch (Error e) {
             warning (e.message);
+        }
+    }
+
+    private static bool supervised () {
+        try {
+            var connection = Bus.get_sync (BusType.SYSTEM);
+            var reply = connection.call_sync ("com.oculusdesktop.Family1", "/com/oculusdesktop/Family1",
+                                              "com.oculusdesktop.Family1", "CanAsk", null, new VariantType ("(b)"),
+                                              DBusCallFlags.NO_AUTO_START, 5000);
+            return reply.get_child_value (0).get_boolean ();
+        } catch (Error e) {
+            return false;
         }
     }
 
