@@ -65,11 +65,17 @@ public class Sideload.FlatpakBundleFile : FlatpakFile {
 
             // get_appstream () only returns the bytes form the appstream file.
             // so we create a temporary file to parse it.
-            var appstream_file = GLib.File.new_for_path (file.get_path () + ".appstream");
+            // A temporary file of its own: the bundle's folder may not be writable, or hold one left from before
+            GLib.File? appstream_file = null;
             try {
                 // get the appstream info from inside the bundle
-                var stream = appstream_file.create (FileCreateFlags.NONE);
-                yield stream.write_bytes_async (bundle.get_appstream ());
+                FileIOStream temporary;
+                appstream_file = GLib.File.new_tmp ("sideload-XXXXXX.appstream", out temporary);
+                var stream = temporary.output_stream;
+                // A bundle carries it gzipped, which the XML parser does not undo
+                var packed = new MemoryInputStream.from_bytes (bundle.get_appstream ());
+                var unpacked = new ConverterInputStream (packed, new ZlibDecompressor (ZlibCompressorFormat.GZIP));
+                yield stream.splice_async (unpacked, OutputStreamSpliceFlags.CLOSE_TARGET);
 
                 // If we can't find the app by ID in the appstream data, try with a .desktop suffix
                 if (!parse_xml (appstream_file, flatpak_id)) {
@@ -78,7 +84,9 @@ public class Sideload.FlatpakBundleFile : FlatpakFile {
             } catch (Error e) {
                 warning ("Error while trying to get the bundle appstream file: %s", e.message);
             } finally {
-                appstream_file.trash_async.begin ();
+                if (appstream_file != null) {
+                    appstream_file.delete_async.begin ();
+                }
             }
 
             try {
@@ -144,6 +152,12 @@ public class Sideload.FlatpakBundleFile : FlatpakFile {
 
     public override async void get_details (Cancellable? cancellable = null) {
         try {
+            var metadata_bytes = bundle != null ? bundle.get_metadata () : null;
+            if (metadata_bytes != null) {
+                var metadata = new KeyFile ();
+                metadata.load_from_bytes (metadata_bytes, KeyFileFlags.NONE);
+                ships_services = Services.in_metadata (metadata);
+            }
             yield dry_run (cancellable);
         } catch (Error e) {
             if (!(e is Flatpak.Error.ABORTED)) {

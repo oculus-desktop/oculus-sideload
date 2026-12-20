@@ -186,7 +186,14 @@ public class Sideload.MainWindow : Gtk.ApplicationWindow {
         flatpak_file.installation_failed.connect (on_install_failed);
         flatpak_file.installation_succeeded.connect (on_install_succeeded);
         flatpak_file.details_ready.connect (() => {
-            if (flatpak_file.already_installed) {
+            if (flatpak_file.ships_services && !flatpak_file.already_installed) {
+                // Asked again: the file's own catalog entry, with the app's real name, has been read by now
+                flatpak_file.get_name.begin ((object, result) => {
+                    var services_view = new ServicesView (flatpak_file.get_name.end (result), app_id);
+                    stack.add_child (services_view);
+                    stack.visible_child = services_view;
+                });
+            } else if (flatpak_file.already_installed) {
                 var success_view = new SuccessView (app_name, SuccessView.SuccessType.ALREADY_INSTALLED);
 
                 stack.add_child (success_view);
@@ -204,9 +211,11 @@ public class Sideload.MainWindow : Gtk.ApplicationWindow {
     }
 
     private async void get_details () {
-        yield flatpak_file.get_details ();
-        app_name = yield flatpak_file.get_name ();
         app_id = yield flatpak_file.get_id ();
+        app_name = yield flatpak_file.get_name ();
+        yield flatpak_file.get_details ();
+        // The catalog may have given a better name
+        app_name = yield flatpak_file.get_name ();
 
         if (app_name != null) {
             progress_view.app_name = app_name;

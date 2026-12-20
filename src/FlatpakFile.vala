@@ -45,6 +45,8 @@ public abstract class Sideload.FlatpakFile : Object {
     public string? size { get; protected set; default = null; }
     public bool already_installed { get; protected set; default = false; }
     public bool extra_remotes_needed { get; protected set; default = false; }
+    /* It installs services on the computer, so it is not installed from here */
+    public bool ships_services { get; protected set; default = false; }
 
     protected string? appdata_name = null;
     public int error_code = -1;
@@ -121,6 +123,13 @@ public abstract class Sideload.FlatpakFile : Object {
                         // Get the non-localised "<name>" tags
                         if (iter->has_prop ("lang") == null) {
                             appdata_name = iter->get_content ();
+                        }
+                        break;
+                    case "custom":
+                        for (Xml.Node* value = iter->children; value != null; value = value->next) {
+                            if (value->type == Xml.ElementType.ELEMENT_NODE && value->get_prop ("key") == Services.APPSTREAM_KEY) {
+                                ships_services = true;
+                            }
                         }
                         break;
                     default:

@@ -26,10 +26,12 @@ executable(
     meson.project_name(),
     config_file,
     'src/Utils/AsyncMutex.vala',
+    'src/Utils/Services.vala',
     'src/Views/AbstractView.vala',
     'src/Views/ErrorView.vala',
     'src/Views/MainView.vala',
     'src/Views/ProgressView.vala',
+    'src/Views/ServicesView.vala',
     'src/Views/SuccessView.vala',
     'src/Application.vala',
     'src/MainWindow.vala',
@@ -46,6 +48,13 @@ executable(
     ],
     install : true
 )
+
+test('services', executable(
+    'services-test',
+    'tests/ServicesTest.vala',
+    'src/Utils/Services.vala',
+    dependencies: [dependency('glib-2.0'), dependency('gobject-2.0')]
+))
 
 subdir('data')
 subdir('po')

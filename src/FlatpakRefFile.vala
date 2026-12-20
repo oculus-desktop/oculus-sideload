@@ -174,6 +174,9 @@ public class Sideload.FlatpakRefFile : FlatpakFile {
                             var metadata = new KeyFile ();
                             metadata.load_from_bytes (remote_metadata, KeyFileFlags.NONE);
                             set_permissionflags_from_metadata (metadata);
+                            if (kind == Flatpak.RefKind.APP && Services.in_metadata (metadata)) {
+                                ships_services = true;
+                            }
                         }
 
                         total_download_size += entry.get_download_size ();
