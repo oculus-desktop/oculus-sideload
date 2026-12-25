@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 // The install window, driven with files on disk. Nothing here reaches the network: the repositories named don't exist.
 
+[CCode (cname = "g_assert_cmpint", cheader_filename = "glib.h")]
+extern void assert_cmpint64 (int64 n1, CompareOperator cmp, int64 n2);
+
 class Catalog : Sideload.FlatpakFile {
     public Catalog () {
         Object (file: File.new_for_path ("/nonexistent"));
@@ -43,7 +46,7 @@ File ref_file (string extra = "Title=Example Editor\n") {
 void spin_until (owned SourceFunc done) {
     var deadline = get_monotonic_time () + 20 * TimeSpan.SECOND;
     while (!done ()) {
-        assert (get_monotonic_time () < deadline);
+        assert_cmpint64 (get_monotonic_time (), CompareOperator.LT, deadline);
         MainContext.default ().iteration (false);
         Thread.usleep (1000);
     }

@@ -14,11 +14,11 @@ void main (string[] args) {
     Test.init (ref args);
 
     Test.add_func ("/services", () => {
-        assert (found ("[Session Bus Policy]\ncom.oculusdesktop.Services.a.b.manager=talk\n"));
-        assert (found ("[System Bus Policy]\ncom.oculusdesktop.Services.a.b.daemon=talk\n"));
-        assert (found ("[Session Bus Policy]\ncom.oculusdesktop.AppSchedules=talk\n"));
-        assert (!found ("[Session Bus Policy]\norg.freedesktop.Notifications=talk\n"));
-        assert (!found ("[Application]\nname=a.b\n"));
+        assert_true (found ("[Session Bus Policy]\ncom.oculusdesktop.Services.a.b.manager=talk\n"));
+        assert_true (found ("[System Bus Policy]\ncom.oculusdesktop.Services.a.b.daemon=talk\n"));
+        assert_true (found ("[Session Bus Policy]\ncom.oculusdesktop.AppSchedules=talk\n"));
+        assert_false (found ("[Session Bus Policy]\norg.freedesktop.Notifications=talk\n"));
+        assert_false (found ("[Application]\nname=a.b\n"));
     });
 
     Test.run ();
