@@ -22,9 +22,8 @@ config_file = configure_file(
     configuration: config_data
 )
 
-executable(
-    meson.project_name(),
-    config_file,
+# Everything but main(), so the tests drive the same code
+sideload_sources = files(
     'src/Utils/AsyncMutex.vala',
     'src/Utils/Services.vala',
     'src/Views/AbstractView.vala',
@@ -38,14 +37,23 @@ executable(
     'src/FlatpakFile.vala',
     'src/FlatpakRefFile.vala',
     'src/FlatpakBundleFile.vala',
-    dependencies: [
-        dependency ('flatpak', version: '>=1.1.2'),
-        dependency ('glib-2.0'),
-        dependency ('gobject-2.0'),
-        dependency ('granite-7', version: '>=7.7.0'),
-        dependency ('gtk4'),
-        dependency ('libxml-2.0'),
-    ],
+)
+
+sideload_deps = [
+    dependency ('flatpak', version: '>=1.1.2'),
+    dependency ('glib-2.0'),
+    dependency ('gobject-2.0'),
+    dependency ('granite-7', version: '>=7.7.0'),
+    dependency ('gtk4'),
+    dependency ('libxml-2.0'),
+]
+
+executable(
+    meson.project_name(),
+    config_file,
+    sideload_sources,
+    'src/Main.vala',
+    dependencies: sideload_deps,
     install : true
 )
 
@@ -58,6 +66,7 @@ test('services', executable(
 
 subdir('data')
 subdir('po')
+subdir('tests')
 
 gnome.post_install(
     glib_compile_schemas: true,

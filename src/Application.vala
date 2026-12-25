@@ -91,14 +91,4 @@ public class Sideload.Application : Gtk.Application {
             return _("your software center");
         }
     }
-
-    public static int main (string[] args) {
-        if (args.length < 2) {
-            print ("Usage: %s /path/to/flatpakref or /path/to/flatpak\n", args[0]);
-            return 1;
-        }
-
-        var app = new Application ();
-        return app.run (args);
-    }
 }
