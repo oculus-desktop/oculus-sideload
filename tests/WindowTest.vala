@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 // The install window, driven with files on disk. Nothing here reaches the network: the repositories named don't exist.
+// The session bus is the test's own.
 
 [CCode (cname = "g_assert_cmpint", cheader_filename = "glib.h")]
 extern void assert_cmpint64 (int64 n1, CompareOperator cmp, int64 n2);
@@ -16,21 +17,50 @@ class Catalog : Sideload.FlatpakFile {
     public override async void launch () {}
 
     public bool read (string xml, string id) {
-        try {
-            var path = Path.build_filename (DirUtils.make_tmp ("sideload-test-XXXXXX"), "appstream.xml");
-            FileUtils.set_contents (path, xml);
-            return parse_xml (File.new_for_path (path), id);
-        } catch (Error e) {
-            error (e.message);
-        }
+        return parse_xml (put ("appstream.xml", xml), id);
     }
 }
 
 Sideload.Application app;
+// Each case gets an empty folder of its own, gone afterwards
+string dir;
 
+void set_up (void* fixture) {
+    try {
+        dir = DirUtils.make_tmp ("sideload-test-XXXXXX");
+    } catch (FileError e) {
+        assert_no_error (e);
+    }
+}
+
+void tear_down (void* fixture) {
+    // Windows a case left open, and what it chose, must not reach the next one
+    foreach (var window in app.get_windows ().copy ()) {
+        window.destroy ();
+    }
+    new Settings ("io.elementary.sideload").reset ("trash-on-success");
+    remove_tree (File.new_for_path (dir));
+}
+
+void remove_tree (File file) {
+    try {
+        if (file.query_file_type (FileQueryInfoFlags.NOFOLLOW_SYMLINKS) == FileType.DIRECTORY) {
+            var children = file.enumerate_children (FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NOFOLLOW_SYMLINKS);
+            FileInfo? info;
+            while ((info = children.next_file ()) != null) {
+                remove_tree (file.get_child (info.get_name ()));
+            }
+        }
+        file.delete ();
+    } catch (Error e) {
+        assert_no_error (e);
+    }
+}
+
+// Each file in a folder of its own, as two may share a name
 File put (string name, string contents) {
     try {
-        var path = Path.build_filename (DirUtils.make_tmp ("sideload-test-XXXXXX"), name);
+        var path = Path.build_filename (DirUtils.mkdtemp (Path.build_filename (dir, "XXXXXX")), name);
         FileUtils.set_contents (path, contents);
         return File.new_for_path (path);
     } catch (Error e) {
@@ -182,7 +212,6 @@ void test_permissions () {
     assert_true (install.sensitive);
     install.clicked ();
     assert_cmpint (requested, CompareOperator.EQ, 1);
-    window.destroy ();
 }
 
 void test_install_that_fails () {
@@ -192,7 +221,6 @@ void test_install_that_fails () {
     button (window, "Install Anyway").clicked ();
     spin_until (() => shows (window, "Install failed"));
     assert_nonnull (button (window, "Close"));
-    window.destroy ();
 }
 
 void test_unusable_files () {
@@ -207,7 +235,6 @@ void test_unusable_files () {
     window = show_window (put ("broken.flatpak", "not a bundle"));
     assert_true (shows (window, "Install failed"));
     assert_true (shows (window, "does not seem to be valid"));
-    window.destroy ();
 }
 
 void test_result_views () {
@@ -243,15 +270,68 @@ void test_result_views () {
     progress.progress = 0.5;
     assert_true (shows (progress, "Installing “Example”"));
     assert_true (shows (progress, "Downloading"));
-    window.destroy ();
+}
+
+// The appearance settings Granite asks for at start, which the private bus has nobody else to answer
+[DBus (name = "org.freedesktop.portal.Settings")]
+public class FakePortal : Object {
+    public Variant read (string name_space, string key) throws DBusError, IOError {
+        // No preference: a colour out of range for the accent, zero for the rest
+        var value = key == "accent-color"
+            ? new Variant ("(ddd)", -1.0, -1.0, -1.0)
+            : new Variant.uint32 (0);
+        return new Variant.variant (value);
+    }
+}
+
+// Answers on its own thread, because Granite calls it synchronously
+void serve_portal (AsyncQueue<string> ready) {
+    var context = new MainContext ();
+    context.push_thread_default ();
+    try {
+        var connection = new DBusConnection.for_address_sync (
+            Environment.get_variable ("DBUS_SESSION_BUS_ADDRESS"),
+            DBusConnectionFlags.AUTHENTICATION_CLIENT | DBusConnectionFlags.MESSAGE_BUS_CONNECTION);
+        connection.register_object ("/org/freedesktop/portal/desktop", new FakePortal ());
+        connection.call_sync ("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "RequestName",
+            new Variant ("(su)", "org.freedesktop.portal.Desktop", 0), null, DBusCallFlags.NONE, -1);
+    } catch (Error e) {
+        error (e.message);
+    }
+    ready.push ("ready");
+    // Until the process ends
+    new MainLoop (context).run ();
+}
+
+void add (TestSuite suite, string name, TestFixtureFunc body) {
+    suite.add (new TestCase (name, set_up, body, tear_down));
 }
 
 int main (string[] args) {
     Test.init (ref args);
     Log.set_always_fatal (LogLevelFlags.LEVEL_ERROR | LogLevelFlags.LEVEL_CRITICAL);
+
+    // A bus of the test's own. GTestDBus clears the display and the runtime folder along with the bus address.
+    string?[] saved = {};
+    string[] keep = { "DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR" };
+    foreach (unowned var name in keep) {
+        saved += Environment.get_variable (name);
+    }
+    var bus = new TestDBus (TestDBusFlags.NONE);
+    bus.up ();
+    for (int i = 0; i < keep.length; i++) {
+        if (saved[i] != null) {
+            Environment.set_variable (keep[i], saved[i], true);
+        }
+    }
+
     if (!Gtk.init_check ()) {
+        bus.stop ();
         return 77;
     }
+    var portal_ready = new AsyncQueue<string> ();
+    new Thread<void> ("portal", () => serve_portal (portal_ready));
+    portal_ready.pop ();
 
     app = new Sideload.Application ();
     try {
@@ -260,11 +340,21 @@ int main (string[] args) {
         error (e.message);
     }
 
-    Test.add_func ("/ref/names", test_ref_names);
-    Test.add_func ("/appstream", test_appstream);
-    Test.add_func ("/window/permissions", test_permissions);
-    Test.add_func ("/window/failed-install", test_install_that_fails);
-    Test.add_func ("/window/unusable-files", test_unusable_files);
-    Test.add_func ("/window/results", test_result_views);
-    return Test.run ();
+    var suite = new TestSuite ("window");
+    add (suite, "ref-names", test_ref_names);
+    add (suite, "appstream", test_appstream);
+    add (suite, "permissions", test_permissions);
+    add (suite, "failed-install", test_install_that_fails);
+    add (suite, "unusable-files", test_unusable_files);
+    add (suite, "results", test_result_views);
+    TestSuite.get_root ().add_suite ((owned) suite);
+    var result = Test.run ();
+    // The shared connections would end the process when the bus goes
+    try {
+        Bus.get_sync (BusType.SESSION).exit_on_close = false;
+    } catch (IOError e) {
+        error ("%s", e.message);
+    }
+    bus.stop ();
+    return result;
 }
