@@ -17,6 +17,7 @@ void main (string[] args) {
         assert_true (found ("[Session Bus Policy]\ncom.oculusdesktop.Services.a.b.manager=talk\n"));
         assert_true (found ("[System Bus Policy]\ncom.oculusdesktop.Services.a.b.daemon=talk\n"));
         assert_true (found ("[Session Bus Policy]\ncom.oculusdesktop.AppSchedules=talk\n"));
+        assert_true (found ("[System Bus Policy]\ncom.oculusdesktop.AppFeatures=talk\n"));
         assert_false (found ("[Session Bus Policy]\norg.freedesktop.Notifications=talk\n"));
         assert_false (found ("[Application]\nname=a.b\n"));
     });
