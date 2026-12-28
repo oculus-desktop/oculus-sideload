@@ -79,7 +79,7 @@ public class Sideload.MainWindow : Gtk.ApplicationWindow {
         set_titlebar (null_title);
 
         add_css_class ("dialog");
-        add_css_class (Granite.STYLE_CLASS_MESSAGE_DIALOG);
+        add_css_class ("message");
 
         GLib.Application.get_default ().shutdown.connect (() => {
             if (current_cancellable != null) {

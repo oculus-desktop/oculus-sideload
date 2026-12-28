@@ -49,7 +49,7 @@ public abstract class AbstractView : Gtk.Box {
             wrap = true,
             xalign = 0
         };
-        primary_label.add_css_class (Granite.STYLE_CLASS_TITLE_LABEL);
+        primary_label.add_css_class ("title");
 
         secondary_label = new Gtk.Label (null) {
             margin_bottom = 18,

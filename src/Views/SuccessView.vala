@@ -83,7 +83,7 @@ public class Sideload.SuccessView : AbstractView {
         var close_button = new Gtk.Button.with_label (_("Close"));
 
         var open_button = new Gtk.Button.with_label (_("Open App"));
-        open_button.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        open_button.add_css_class ("suggested-action");
 
         button_box.append (close_button);
         button_box.append (open_button);

@@ -54,7 +54,7 @@ public class Sideload.MainView : AbstractView {
         var download_size_icon = new Gtk.Image.from_icon_name ("browser-download-symbolic") {
             valign = START
         };
-        download_size_icon.add_css_class (Granite.STYLE_CLASS_ACCENT);
+        download_size_icon.add_css_class ("accent");
         download_size_icon.add_css_class ("green");
 
         download_size_label = new Gtk.Label (null);
@@ -66,7 +66,7 @@ public class Sideload.MainView : AbstractView {
         updates_icon = new Gtk.Image.from_icon_name ("system-software-update-symbolic") {
             valign = START
         };
-        updates_icon.add_css_class (Granite.STYLE_CLASS_ACCENT);
+        updates_icon.add_css_class ("accent");
         updates_icon.add_css_class ("orange");
 
         updates_label = new Gtk.Label (_("Updates to this app will not be reviewed by Oculus Desktop"));
@@ -78,7 +78,7 @@ public class Sideload.MainView : AbstractView {
         repo_icon = new Gtk.Image.from_icon_name ("system-software-install-symbolic") {
             valign = START
         };
-        repo_icon.add_css_class (Granite.STYLE_CLASS_ACCENT);
+        repo_icon.add_css_class ("accent");
         repo_icon.add_css_class ("purple");
 
         var appstore_name = ((Sideload.Application) GLib.Application.get_default ()).get_appstore_name ();
@@ -92,7 +92,7 @@ public class Sideload.MainView : AbstractView {
         permissions_image = new Gtk.Image () {
             valign = Gtk.Align.START
         };
-        permissions_image.add_css_class (Granite.STYLE_CLASS_ACCENT);
+        permissions_image.add_css_class ("accent");
 
         permissions_label = new Gtk.Label ("") {
             max_width_chars = 50,
@@ -121,7 +121,7 @@ public class Sideload.MainView : AbstractView {
         cancel_button.action_name = "app.quit";
 
         var install_button = new Gtk.Button.with_label (_("Install Anyway"));
-        install_button.add_css_class (Granite.STYLE_CLASS_DESTRUCTIVE_ACTION);
+        install_button.add_css_class ("destructive-action");
 
         button_box.append (cancel_button);
         button_box.append (install_button);
