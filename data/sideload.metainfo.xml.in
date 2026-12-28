@@ -13,17 +13,6 @@
     <p>Based on upstream work by elementary, Inc.</p>
   </description>
 
-  <screenshots>
-    <screenshot type="default">
-      <image>https://raw.githubusercontent.com/oculus-desktop/oculus-sideload/HEAD/data/screenshot.png</image>
-    </screenshot>
-    <screenshot>
-      <image>https://raw.githubusercontent.com/oculus-desktop/oculus-sideload/HEAD/data/screenshot-progress.png</image>
-    </screenshot>
-    <screenshot>
-      <image>https://raw.githubusercontent.com/oculus-desktop/oculus-sideload/HEAD/data/screenshot-success.png</image>
-    </screenshot>
-  </screenshots>
 
   <branding>
     <color type="primary">#f9c440</color>

@@ -1,0 +1,25 @@
+* Mon Dec 28 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-8
+- feat: apps with a panel indicator come from Software only
+
+* Sun Dec 27 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-7
+- fix: apps that ask who is calling them come from Software only
+
+* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-6
+- tests: use GLib fixtures and a private bus of their own
+
+* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-5
+- test: use the GTestUtils assertions instead of plain assert()
+
+* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-4
+- ci: release from a green main
+- test: cover the install window, file handling and result views; run tests in CI
+
+* Sun Dec 20 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-3
+- Send apps that ship services to Software
+
+* Sat Dec 05 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-1
+- Oculus Desktop 27.0: version and tag 27.0-1 (upstream base 6.3.1); app IDs are com.oculusdesktop.*
+
+* Thu Dec 03 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 6.3.1-1
+- Initial package from tag 6.3.1
+
