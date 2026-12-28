@@ -16,7 +16,8 @@ namespace Sideload.Services {
             try {
                 foreach (unowned var name in metadata.get_keys (group)) {
                     if (name.has_prefix ("com.oculusdesktop.Services.") || name == "com.oculusdesktop.AppSchedules"
-                        || name == "com.oculusdesktop.AppServices" || name == "com.oculusdesktop.AppFeatures") {
+                        || name == "com.oculusdesktop.AppServices" || name == "com.oculusdesktop.AppFeatures"
+                        || name == "com.oculusdesktop.PanelIndicators") {
                         return true;
                     }
                 }
