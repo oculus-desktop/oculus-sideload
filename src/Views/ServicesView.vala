@@ -25,7 +25,7 @@ public class Sideload.ServicesView : AbstractView {
         var software_button = new Gtk.Button.with_label (_("Open Software")) {
             sensitive = app_id != null
         };
-        software_button.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        software_button.add_css_class ("suggested-action");
         software_button.clicked.connect (() => open_software.begin ());
 
         button_box.append (close_button);

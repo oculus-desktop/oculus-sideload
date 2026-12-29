@@ -45,7 +45,7 @@ public class Sideload.ErrorView : AbstractView {
             margin_top = 12,
             min_content_height = 70
         };
-        scroll_box.add_css_class (Granite.STYLE_CLASS_TERMINAL);
+        scroll_box.add_css_class ("terminal");
 
         var expander = new Gtk.Expander (_("Details")) {
             child = scroll_box,
